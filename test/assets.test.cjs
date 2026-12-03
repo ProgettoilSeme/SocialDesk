@@ -12,10 +12,11 @@ async function seed(t){
  return{root,put,archive:path.join(root,'00_template','Archivio asset')};
 }
 const list=async dir=>(await fs.readdir(dir)).filter(n=>!n.startsWith('.')).sort();
-test('archivio asset: copia per social e anno, senza cartelle dei post, solo immagini',async t=>{
+test('archivio asset: copia per social e anno, senza cartelle dei post, solo immagini direttamente in 02_Asset',async t=>{
  const {root,put,archive}=await seed(t);
  const original=await put('01_Facebook/2026/03-27_Disability-card/02_Asset/card.png','A');
- await put('01_Facebook/2026/xx-xx_Bozza/02_Asset/sotto/foto.JPG','B');
+ await put('01_Facebook/2026/xx-xx_Bozza/02_Asset/foto.JPG','B');
+ await put('01_Facebook/2026/xx-xx_Bozza/02_Asset/Altre immagini/foto vera.jpg','no');
  await put('01_Facebook/2025/12-10_Natale/02_Asset/natale.jpg','C');
  await put('02_Instagram/2026/03-27_Disability-card/02_Asset/card.png','A');
  await put('01_Facebook/2026/03-27_Disability-card/02_Asset/note.docx','no');

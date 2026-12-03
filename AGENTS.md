@@ -83,7 +83,10 @@ anteprima dei file Illustrator con `pdfjs-dist`; Excel modificato con `fflate` +
   Il codice legge ancora la vecchia struttura per social (`01_Facebook/<anno>/MM-GG_Titolo`).
 - I nomi con accenti possono essere NFD sulla cartella condivisa e NFC nel piano: usare
   `layout.existingPath`.
-- `02_Asset` contiene solo immagini e resta il posto dei file collegati da Illustrator.
+- `02_Asset` contiene solo immagini e resta il posto dei file collegati da Illustrator. Direttamente
+  in `02_Asset` solo le illustrazioni nello stile del cliente; foto e grafiche di altri in
+  `02_Asset/Altre immagini`; i post completi (titolo, logo) in `03_Export`. «Aggiorna archivio
+  asset» (`lib/assets.cjs`) raccoglie solo le immagini direttamente in `02_Asset`, non le sottocartelle.
 
 ## Piano editoriale Excel
 
